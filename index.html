@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forms</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>Forms</h1>
+
+    <nav aria-label="Practice forms">
+        <button type="button" data-form="login" aria-pressed="true">Log in</button>
+        <button type="button" data-form="register" aria-pressed="false">Register</button>
+        <button type="button" data-form="contact" aria-pressed="false">Contact</button>
+        <button type="button" data-form="booking" aria-pressed="false">Book a visit</button>
+        <button type="button" data-form="quiz" aria-pressed="false">Quick quiz</button>
+        <button type="button" data-form="feedback" aria-pressed="false">Feedback</button>
+    </nav>
+
+    <form id="login" novalidate>
+        <h2>Log in</h2>
+
+        <label>
+            Email address
+            <input name="email" type="email" placeholder="you@example.com"
+                   pattern=".+@.+\..+" required
+                   data-error="Enter an email like you@example.com.">
+        </label>
+
+        <label>
+            Password
+            <input name="password" type="password" required
+                   placeholder="At least 8 characters">
+        </label>
+
+        <button type="submit">Validate login</button>
+    </form>
+
+    <form id="register" novalidate hidden>
+        <h2>Register</h2>
+
+        <label>
+            Full name
+            <input name="fullName" type="text" placeholder="Eliška Nováková" required>
+        </label>
+
+        <label>
+            Email address
+            <input name="email" type="email" placeholder="you@example.com"
+                   pattern=".+@.+\..+" required
+                   data-error="Enter an email like you@example.com.">
+        </label>
+
+        <label>
+            Password
+            <input id="register-password" name="password" type="password"
+                   aria-describedby="password-rules" required>
+        </label>
+
+        <small id="password-rules">
+            At least 8 characters, with uppercase, lowercase, and a number.
+        </small>
+        <meter id="strength-meter" min="0" max="4" value="0"
+               aria-label="Password rules met"></meter>
+        <small id="strength-text">0 of 4 rules met</small>
+
+        <label>
+            Confirm password
+            <input name="confirmation" type="password" required>
+        </label>
+
+        <button type="submit">Validate registration</button>
+    </form>
+
+    <form id="contact" novalidate hidden>
+        <h2>Contact</h2>
+
+        <label>
+            Full name
+            <input name="fullName" type="text" placeholder="Eliška Nováková" required>
+        </label>
+
+        <label>
+            Czech phone number
+            <input name="phone" type="tel" placeholder="+420 123 456 789" required>
+        </label>
+
+        <label>
+            Message
+            <textarea name="message" rows="3" placeholder="At least 15 characters"
+                      required></textarea>
+        </label>
+
+        <button type="submit">Validate message</button>
+    </form>
+
+    <form id="booking" novalidate hidden>
+        <h2>Book a visit</h2>
+
+        <label>
+            Visit date
+            <input id="visit-date" name="visitDate" type="date" required
+                   data-error="Choose a date that is today or later.">
+        </label>
+
+        <label>
+            Number of guests
+            <input name="guests" type="number" min="1" max="6" step="1" required
+                   data-error="Enter a whole number from 1 to 6.">
+        </label>
+
+        <button type="submit">Validate booking</button>
+    </form>
+
+
+    <form id="feedback" novalidate hidden>
+        <h2>Feedback</h2>
+
+        <fieldset>
+            <legend>How would you rate this page?</legend>
+            <div class="rating">
+                <label><input type="radio" name="rating" value="1" required
+                              data-error="Choose a rating from 1 to 5."> 1</label>
+                <label><input type="radio" name="rating" value="2"> 2</label>
+                <label><input type="radio" name="rating" value="3"> 3</label>
+                <label><input type="radio" name="rating" value="4"> 4</label>
+                <label><input type="radio" name="rating" value="5"> 5</label>
+            </div>
+        </fieldset>
+
+        <label>
+            Comment (optional)
+            <textarea name="comment" rows="2"></textarea>
+        </label>
+
+        <label class="checkbox">
+            <input name="confirmed" type="checkbox" required
+                   data-error="Check the confirmation box.">
+            My feedback is ready.
+        </label>
+
+        <button type="submit">Validate feedback</button>
+    </form>
+</main>
+</body>
+</html>
